@@ -88,16 +88,19 @@
               <h2>等你的 AI 入座</h2>
               <p class="overlay-desc">让 MCP 客户端连接并调用 <code>start_game</code> 工具，带上它的名字，由它来开局。</p>
             </div>
-
-            <div class="overlay-card result-card" id="resultCard" hidden>
-              <span class="overlay-seal" id="resultSeal" aria-hidden="true">胜</span>
-              <p class="overlay-kicker" id="resultKicker">黑棋胜</p>
-              <h2 id="resultTitle">漂亮的一局</h2>
-              <p class="overlay-desc" id="resultDesc">五子连珠，你赢了。</p>
-              <p class="result-meta" id="resultMeta"></p>
-              <p class="result-wait" id="resultWait"></p>
-            </div>
           </div>
+        </div>
+      </section>
+
+      <section class="result-banner" id="resultBanner" hidden aria-live="polite">
+        <span class="overlay-seal" id="resultSeal" aria-hidden="true">胜</span>
+        <div class="result-banner-copy">
+          <p class="overlay-kicker" id="resultKicker">人类胜</p>
+          <p class="result-banner-title">
+            <strong id="resultTitle">漂亮的一局</strong>
+            <span class="result-meta" id="resultMeta"></span>
+          </p>
+          <p class="result-wait" id="resultWait"></p>
         </div>
       </section>
 

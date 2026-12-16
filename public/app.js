@@ -38,11 +38,10 @@ const els = {
   thinkingLabel: $('thinkingLabel'),
   overlay: $('overlay'),
   startCard: $('startCard'),
-  resultCard: $('resultCard'),
+  resultBanner: $('resultBanner'),
   resultSeal: $('resultSeal'),
   resultKicker: $('resultKicker'),
   resultTitle: $('resultTitle'),
-  resultDesc: $('resultDesc'),
   resultMeta: $('resultMeta'),
   resultWait: $('resultWait'),
   noticeList: $('noticeList'),
@@ -819,10 +818,10 @@ function renderStatus() {
     badge.textContent = `${name} 思考中`
     badge.dataset.tone = 'ai'
   } else if (humanWon) {
-    badge.textContent = '黑棋胜'
+    badge.textContent = '人类胜'
     badge.dataset.tone = 'over'
   } else if (aiWon) {
-    badge.textContent = '白棋胜'
+    badge.textContent = 'AI 胜'
     badge.dataset.tone = 'over'
   } else {
     badge.textContent = '平局'
@@ -908,41 +907,35 @@ function renderOverlay() {
   if (!game) {
     els.overlay.hidden = false
     els.startCard.hidden = false
-    els.resultCard.hidden = true
+    els.resultBanner.hidden = true
     return
   }
-  if (state.aiAnim) {
+  if (state.aiAnim || game.status === 'playing') {
     els.overlay.hidden = true
-    return
-  }
-  if (game.status === 'playing') {
-    els.overlay.hidden = true
+    els.resultBanner.hidden = true
     return
   }
 
   const name = game.aiName
-  els.overlay.hidden = false
-  els.startCard.hidden = true
-  els.resultCard.hidden = false
+  // 对局结束后不再用弹窗盖住棋盘，结果展示在棋盘下方
+  els.overlay.hidden = true
+  els.resultBanner.hidden = false
   const lastMoveCoord = game.moveHistory?.length ? parseMoveSeq(game.moveHistory.at(-1))?.coord : ''
   els.resultMeta.textContent = `共 ${game.moveCount} 手${lastMoveCoord ? ` · 最后一手 ${lastMoveCoord}` : ''}`
   els.resultWait.textContent = `想再来一局？点击「发言」告诉 ${name}，让它调用 start_game 重新开局。`
 
   if (game.status === 'human_won') {
     els.resultSeal.textContent = '胜'
-    els.resultKicker.textContent = '黑棋胜'
+    els.resultKicker.textContent = '人类胜'
     els.resultTitle.textContent = '漂亮的一局'
-    els.resultDesc.textContent = `五子连珠，你战胜了 ${name}。`
   } else if (game.status === 'ai_won') {
     els.resultSeal.textContent = '负'
-    els.resultKicker.textContent = '白棋胜'
+    els.resultKicker.textContent = 'AI 胜'
     els.resultTitle.textContent = 'AI 更胜一筹'
-    els.resultDesc.textContent = `${name} 率先连成五子，本局你输了。`
   } else {
     els.resultSeal.textContent = '和'
     els.resultKicker.textContent = '平局'
     els.resultTitle.textContent = '势均力敌'
-    els.resultDesc.textContent = '棋盘已满，双方不分胜负。'
   }
 }
 
@@ -1196,14 +1189,27 @@ function appendNotice(payload) {
   summary.className = 'notice-summary'
   summary.textContent = payload.summary
 
-  const details = document.createElement('details')
-  const summaryToggle = document.createElement('summary')
-  summaryToggle.textContent = '查看通知对象'
   const pre = document.createElement('pre')
+  pre.hidden = true
   pre.textContent = JSON.stringify(payload, null, 2)
-  details.append(summaryToggle, pre)
 
-  item.append(head, summary, details)
+  const toggle = document.createElement('button')
+  toggle.className = 'notice-toggle'
+  toggle.type = 'button'
+  toggle.title = '查看通知对象'
+  toggle.setAttribute('aria-label', '查看通知对象')
+  toggle.setAttribute('aria-expanded', 'false')
+  toggle.textContent = '{}'
+  toggle.addEventListener('click', () => {
+    const open = pre.hidden
+    pre.hidden = !open
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.classList.toggle('is-open', open)
+    item.classList.toggle('is-open', open)
+  })
+  head.append(toggle)
+
+  item.append(head, summary, pre)
   els.noticeEmpty.hidden = true
   els.noticeList.hidden = false
   list.append(item)
