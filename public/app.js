@@ -42,8 +42,6 @@ const els = {
   resultSeal: $('resultSeal'),
   resultKicker: $('resultKicker'),
   resultTitle: $('resultTitle'),
-  resultMeta: $('resultMeta'),
-  resultWait: $('resultWait'),
   noticeList: $('noticeList'),
   noticeEmpty: $('noticeEmpty'),
   noticeCount: $('noticeCount'),
@@ -916,13 +914,9 @@ function renderOverlay() {
     return
   }
 
-  const name = game.aiName
   // 对局结束后不再用弹窗盖住棋盘，结果展示在棋盘下方
   els.overlay.hidden = true
   els.resultBanner.hidden = false
-  const lastMoveCoord = game.moveHistory?.length ? parseMoveSeq(game.moveHistory.at(-1))?.coord : ''
-  els.resultMeta.textContent = `共 ${game.moveCount} 手${lastMoveCoord ? ` · 最后一手 ${lastMoveCoord}` : ''}`
-  els.resultWait.textContent = `想再来一局？点击「发言」告诉 ${name}，让它调用 start_game 重新开局。`
 
   if (game.status === 'human_won') {
     els.resultSeal.textContent = '胜'

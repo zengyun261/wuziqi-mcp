@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fff3df" />
     <meta name="description" content="在浏览器里和 MCP AI 客户端下五子棋，通过 MCP 事件通知实时同步每一步，还能发言与申请反悔。" />
-    <title>连珠 · 和 AI 下五子棋</title>
+    <title>五子棋 · 和 AI 下五子棋</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23ffd166' stroke='%236b4f3a' stroke-width='4'/%3E%3Cpath d='M12 24h40M12 36h40M12 46h40' stroke='%236b4f3a' stroke-width='2' opacity='.35'/%3E%3Ccircle cx='26' cy='32' r='9' fill='%234f4038' stroke='%236b4f3a' stroke-width='2.5'/%3E%3Ccircle cx='40' cy='25' r='9' fill='%23fffaf2' stroke='%236b4f3a' stroke-width='2.5'/%3E%3Ccircle cx='37' cy='22' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E"
@@ -18,7 +18,7 @@
 
     <main class="app" id="app">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="连珠首页">
+        <a class="brand" href="/" aria-label="五子棋首页">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 56 56" fill="none">
               <rect x="2" y="2" width="52" height="52" rx="15" fill="url(#candy)" />
@@ -37,7 +37,7 @@
           </span>
           <span class="brand-copy">
             <span class="eyebrow">MCP GOMOKU</span>
-            <span class="brand-title">连珠</span>
+            <span class="brand-title">五子棋</span>
           </span>
         </a>
 
@@ -54,7 +54,7 @@
         <div class="player-chip" id="humanCard">
           <span class="stone stone-black" aria-hidden="true"></span>
           <div class="player-chip-copy">
-            <span class="player-name">你 <span class="player-tag">黑棋</span></span>
+            <span class="player-name">人类 <span class="player-tag">黑棋</span></span>
           </div>
           <span class="turn-flag" id="humanTurnFlag">落子</span>
         </div>
@@ -95,12 +95,8 @@
       <section class="result-banner" id="resultBanner" hidden aria-live="polite">
         <span class="overlay-seal" id="resultSeal" aria-hidden="true">胜</span>
         <div class="result-banner-copy">
-          <p class="overlay-kicker" id="resultKicker">人类胜</p>
-          <p class="result-banner-title">
-            <strong id="resultTitle">漂亮的一局</strong>
-            <span class="result-meta" id="resultMeta"></span>
-          </p>
-          <p class="result-wait" id="resultWait"></p>
+          <p class="result-kicker" id="resultKicker">人类胜</p>
+          <p class="result-banner-title" id="resultTitle">漂亮的一局</p>
         </div>
       </section>
 

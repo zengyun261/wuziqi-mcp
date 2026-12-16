@@ -168,12 +168,12 @@ export function gameStateItem(game: GameState): WuziqiNotification['payload']['i
   lines.push(`当前棋局状态：${STATUS_TEXT[game.status]}，${turnText}，共 ${game.moveCount} 手`)
   if (lastMove) lines.push(`最后一手：${lastMove}`)
   if (game.winLine) lines.push(`获胜连线：${game.winLine.join(',')}`)
-  lines.push('棋盘：')
-  lines.push(`     ${'ABCDEFGHIJKLMNO'.split('').join(' ')}`)
-  for (let row = 0; row < game.boardRows.length; row += 1) {
-    const label = String(BOARD_SIZE - row).padStart(2)
-    lines.push(`${label}   ${game.boardRows[row]!.split('').join(' ')}`)
-  }
+  // lines.push('棋盘：')
+  // lines.push(`     ${'ABCDEFGHIJKLMNO'.split('').join(' ')}`)
+  // for (let row = 0; row < game.boardRows.length; row += 1) {
+  //   const label = String(BOARD_SIZE - row).padStart(2)
+  //   lines.push(`${label}   ${game.boardRows[row]!.split('').join(' ')}`)
+  // }
   const item: WuziqiNotification['payload']['items'][number] = {
     author: '系统',
     text: lines.join('\n'),
